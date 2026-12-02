@@ -1481,6 +1481,8 @@ static void add_attr_header_to_zval(char *valuelabel, char *attrprefix, zval *re
 	zend_hash_internal_pointer_reset_ex(Z_ARRVAL_P(&attr->attributes), &pos);
 	while ((val = zend_hash_get_current_data_ex(Z_ARRVAL_P(&attr->attributes), &pos)) != NULL) {
 
+		/* str_key is not set for an integer key (a numeric parameter name) */
+		str_key = NULL;
 		zend_hash_get_current_key_ex(Z_ARRVAL_P(&attr->attributes), &str_key, &num_index, &pos);
 
 		if (str_key) {
