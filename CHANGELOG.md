@@ -1,4 +1,6 @@
-# Unreleased
+# Version 3.2.2 - 2026-12-03
+
+- Fix header parameters with a numeric name
 
 # Version 3.2.1 - 2026-11-26
 

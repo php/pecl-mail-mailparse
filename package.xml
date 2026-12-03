@@ -36,9 +36,9 @@ It can deal with rfc822 and rfc2045 (MIME) compliant messages.
   <email>remi@php.net</email>
   <active>yes</active>
  </lead>
- <date>2026-11-26</date>
+ <date>2026-12-03</date>
  <version>
-  <release>3.2.2dev</release>
+  <release>3.2.2</release>
   <api>3.0</api>
  </version>
  <stability>
@@ -47,7 +47,7 @@ It can deal with rfc822 and rfc2045 (MIME) compliant messages.
  </stability>
  <license uri="https://www.php.net/license/3_01.txt" filesource="LICENSE">PHP-3.01</license>
  <notes>
--
+- Fix header parameters with a numeric name
  </notes>
  <contents>
   <dir name="/">
@@ -111,6 +111,7 @@ It can deal with rfc822 and rfc2045 (MIME) compliant messages.
     <file name="mime_nesting_depth.phpt" role="test" />
     <file name="msg_free_foreign_resource.phpt" role="test" />
     <file name="msg_funcs_reject_wrong_resource.phpt" role="test" />
+    <file name="numeric_param_name.phpt" role="test" />
     <file name="parse_test_messages.phpt" role="test" />
     <file name="resource_child_outlives_parent.phpt" role="test" />
     <file name="rfc2231_duplicate_plain_name.phpt" role="test" />
