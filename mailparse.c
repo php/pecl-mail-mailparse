@@ -1058,6 +1058,15 @@ PHP_FUNCTION(mailparse_stream_encode)
 			deststream
 			);
 
+	if (conv == NULL) {
+		/* 7bit and 8bit need no conversion, copy the data as is */
+		if (php_stream_copy_to_stream_ex(srcstream, deststream, PHP_STREAM_COPY_ALL, &len) != SUCCESS) {
+			RETVAL_FALSE;
+		}
+		efree(buf);
+		return;
+	}
+
 	if (enc == mb_no_encoding_qprint) {
 		/* If the qp encoded section is going to be digitally signed,
 		 * it is a good idea to make sure that lines that begin "From "
